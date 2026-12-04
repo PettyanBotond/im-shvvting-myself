@@ -1,5 +1,5 @@
 <script setup>
-import HelloWorld from './components/HelloWorld.vue'
+import BoardManager from './components/BoardManager.vue';
 
 const features = [
   {
@@ -21,5 +21,5 @@ const features = [
 </script>
 
 <template>
-
+  <BoardManager></BoardManager>
 </template>

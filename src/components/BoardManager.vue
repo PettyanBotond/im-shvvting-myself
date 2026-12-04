@@ -1,19 +1,18 @@
 <script setup>
-
-
-
+import { deleteGames, getGames, postGames } from '../Board';
 </script>
+
 <script>
     export default {
         data() {
             return {
                 games: [],
                 newGames: {
-                    title="i",
-                    category="",
-                    image="",
-                    isAvailable=""
-                }
+                    title: "",
+                    category: "",
+                    image: "",
+                    isAvailable:"",
+                },
             };
         },
         methods: {
@@ -21,10 +20,12 @@
                 this.games = await getGames();
             },
             async postGame() {
-                this.games = await postGames(this.newGame);
+                await postGames(this.newGames);
+                await this.loadGames();
             },
             async deleteGame() {
-                this.games = await deleteGames();
+                await deleteGames(this.newGames.id);
+                await this.loadGames();
             },
             
         },
@@ -32,7 +33,6 @@
             this.loadGames();
         },
         computed() {
-            
         },
     }
 </script>
@@ -47,19 +47,19 @@
                 <th>Image</th>
                 <th>Available</th>
             </tr>
-            <tbody>
-                <tr v-for="game in games">
-                    <td>{{ game.id }}</td>
-                    <td>{{ game.title }}</td>
-                    <td>{{ game.category }}</td>
-                    <td>.<img :src="game.image" :alt="game.name"></td>
-                    <td>{{ game.isAvailable }}</td>
-                    <td><button @click="deleteGames">Delete</button></td>
-                </tr>
-            </tbody>
         </thead>
+        <tbody>
+            <tr v-for="game in games">
+                <td>{{ game.id }}</td>
+                <td>{{ game.title }}</td>
+                <td>{{ game.category }}</td>
+                <td>.<img :src="game.image" :alt="game.name"></td>
+                <td>{{ game.isAvailable }}</td>
+                <td><button @click="deleteGame()">Delete</button></td>
+            </tr>
+        </tbody>
     </table>
-    <form v-on:submit.prevent="createGames()">
+    <form v-on:submit.prevent="postGame">
         <label for="title"></label>
         <input v-model="this.newGames.title" type="" name="title">
         
@@ -72,6 +72,6 @@
         <label for="isAvailable"></label>
         <input v-model="this.newGames.isAvailable" type="" name="isAvailable">
         
-        <button type="submit">Submit</button>
+        <button type="submit" @click="postGame">Submit</button>
     </form>
 </template>
