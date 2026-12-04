@@ -1,5 +1,5 @@
 <script setup>
-import { deleteGames, postGames, getGames } from '../Board';
+
 
 
 </script>
