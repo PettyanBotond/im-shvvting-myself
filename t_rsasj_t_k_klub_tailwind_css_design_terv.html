@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Társasjáték Klub – Design Terv</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen py-10 px-4 sm:px-6">
+
+  <div class="max-w-5xl mx-auto space-y-6">
+
+    <!-- Fejléc és Statisztikák -->
+    <header class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div class="flex items-center gap-4">
+        <div class="w-12 h-12 rounded-2xl bg-amber-600 text-white flex items-center justify-center shadow-md shadow-amber-600/20 shrink-0">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">Társasjáték Klub</h1>
+          <p class="text-sm text-slate-500 mt-0.5">Kölcsönözhető és játszható társasjátékok nyilvántartása</p>
+        </div>
+      </div>
+
+      <!-- Statisztikai kártyák -->
+      <div class="flex items-center gap-3">
+        <div class="bg-white border border-slate-200 rounded-xl px-4 py-2.5 shadow-sm flex items-center gap-3">
+          <span class="text-xs font-medium uppercase tracking-wider text-slate-500">Összes játék</span>
+          <span id="stat-total" class="text-xl font-bold text-slate-900">3</span>
+        </div>
+        <div class="bg-amber-50 border border-amber-200 rounded-xl px-4 py-2.5 shadow-sm flex items-center gap-3">
+          <span class="text-xs font-medium uppercase tracking-wider text-amber-700">Elérhető</span>
+          <span id="stat-available" class="text-xl font-bold text-amber-700">2</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Új társasjáték felvétele űrlap kártya -->
+    <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+      <div class="mb-5">
+        <h2 class="text-lg font-semibold text-slate-900">Új társasjáték felvétele</h2>
+        <p class="text-xs text-slate-500 mt-0.5">Add meg az új játék adatait a klub gyűjteményéhez.</p>
+      </div>
+
+      <form id="game-form" class="space-y-5" novalidate>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div>
+            <label for="title" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+              Játék címe
+            </label>
+            <input
+              id="title"
+              type="text"
+              required
+              placeholder="pl. Ticket to Ride"
+              class="w-full rounded-xl border border-slate-300 bg-slate-50/50 px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:bg-white focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 focus:outline-none transition"
+            />
+          </div>
+
+          <div>
+            <label for="category" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+              Kategória
+            </label>
+            <input
+              id="category"
+              type="text"
+              required
+              placeholder="pl. Családi"
+              class="w-full rounded-xl border border-slate-300 bg-slate-50/50 px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:bg-white focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 focus:outline-none transition"
+            />
+          </div>
+
+          <div>
+            <label for="image" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+              Borítókép URL címe
+            </label>
+            <input
+              id="image"
+              type="url"
+              required
+              placeholder="https://placehold.co/150x150/..."
+              class="w-full rounded-xl border border-slate-300 bg-slate-50/50 px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:bg-white focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 focus:outline-none transition"
+            />
+          </div>
+        </div>
+
+        <!-- Hibaüzenet sáv -->
+        <div id="error-box" class="hidden rounded-xl bg-rose-50 border border-rose-200 px-4 py-3 text-sm text-rose-700 font-medium">
+          Minden kötelező mező kitöltése szükséges a mentéshez!
+        </div>
+
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2 border-t border-slate-100">
+          <label class="inline-flex items-center gap-2.5 cursor-pointer select-none">
+            <input
+              id="isAvailable"
+              type="checkbox"
+              checked
+              class="w-4 h-4 rounded border-slate-300 text-amber-600 focus:ring-amber-500"
+            />
+            <span class="text-sm font-medium text-slate-700">Jelenleg elérhető / kölcsönözhető</span>
+          </label>
+
+          <button
+            type="submit"
+            class="inline-flex items-center justify-center gap-2 rounded-xl bg-amber-600 hover:bg-amber-700 active:bg-amber-800 px-5 py-2.5 text-sm font-semibold text-white shadow-sm shadow-amber-600/20 transition cursor-pointer"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+            </svg>
+            Játék mentése
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Társasjátékok táblázat kártya -->
+    <section class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+      <!-- Táblázat fejléc sáv + Kereső (Bónusz feladat) -->
+      <div class="p-5 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <h2 class="text-lg font-semibold text-slate-900">Klub gyűjtemény</h2>
+
+        <div class="relative w-full sm:w-72">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+          </svg>
+          <input
+            id="search"
+            type="text"
+            placeholder="Keresés cím vagy kategória alapján..."
+            class="w-full rounded-xl border border-slate-200 bg-slate-50 pl-10 pr-4 py-2 text-sm text-slate-800 placeholder-slate-400 focus:bg-white focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 focus:outline-none transition"
+          />
+        </div>
+      </div>
+
+      <!-- Táblázat -->
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-slate-50 border-b border-slate-200 text-xs font-semibold uppercase tracking-wider text-slate-500">
+              <th class="py-3.5 px-5 w-16">ID</th>
+              <th class="py-3.5 px-5 w-24">Borító</th>
+              <th class="py-3.5 px-5">Cím</th>
+              <th class="py-3.5 px-5">Kategória</th>
+              <th class="py-3.5 px-5">Állapot</th>
+              <th class="py-3.5 px-5 text-right">Művelet</th>
+            </tr>
+          </thead>
+          <tbody id="game-table-body" class="divide-y divide-slate-100 text-sm">
+            <!-- Dinamikusan renderelve alább a tesztadatokkal -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Interaktív előnézet a design terv kipróbálásához -->
+  <script>
+    let games = [
+      {
+        id: 1,
+        title: "Catan telepesei",
+        category: "Stratégiai",
+        image: "https://placehold.co/150x150/d97706/ffffff?text=Catan",
+        isAvailable: true,
+      },
+      {
+        id: 2,
+        title: "Dixit",
+        category: "Parti",
+        image: "https://placehold.co/150x150/7c3aed/ffffff?text=Dixit",
+        isAvailable: false,
+      },
+      {
+        id: 3,
+        title: "Azul",
+        category: "Családi",
+        image: "https://placehold.co/150x150/0284c7/ffffff?text=Azul",
+        isAvailable: true,
+      },
+    ];
+
+    const tbody = document.getElementById('game-table-body');
+    const statTotal = document.getElementById('stat-total');
+    const statAvailable = document.getElementById('stat-available');
+    const searchInput = document.getElementById('search');
+    const form = document.getElementById('game-form');
+    const errorBox = document.getElementById('error-box');
+
+    function render() {
+      const q = searchInput.value.trim().toLowerCase();
+      const filtered = games.filter(
+        g => g.title.toLowerCase().includes(q) || g.category.toLowerCase().includes(q)
+      );
+
+      statTotal.textContent = games.length;
+      statAvailable.textContent = games.filter(g => g.isAvailable).length;
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="6" class="py-10 px-5 text-center text-slate-400 italic">
+              Nincs a keresésnek megfelelő társasjáték a nyilvántartásban.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(g => `
+        <tr class="hover:bg-slate-50/80 transition-colors">
+          <td class="py-3.5 px-5 font-mono text-xs text-slate-400">#${g.id}</td>
+          <td class="py-3.5 px-5">
+            <img src="${g.image}" alt="${g.title}" class="w-12 h-12 rounded-xl object-cover border border-slate-200 shadow-sm" />
+          </td>
+          <td class="py-3.5 px-5 font-semibold text-slate-900">${g.title}</td>
+          <td class="py-3.5 px-5 text-slate-600">${g.category}</td>
+          <td class="py-3.5 px-5">
+            ${g.isAvailable
+              ? `<span class="inline-flex items-center rounded-full bg-emerald-100 px-3 py-1 text-xs font-semibold text-emerald-700">Elérhető</span>`
+              : `<span class="inline-flex items-center rounded-full bg-slate-200 px-3 py-1 text-xs font-semibold text-slate-700">Kölcsönözve</span>`
+            }
+          </td>
+          <td class="py-3.5 px-5 text-right">
+            <button
+              onclick="deleteGame(${g.id})"
+              class="inline-flex items-center rounded-lg bg-rose-50 hover:bg-rose-100 px-3 py-1.5 text-xs font-semibold text-rose-600 transition cursor-pointer"
+            >
+              Törlés
+            </button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    window.deleteGame = function(id) {
+      games = games.filter(g => g.id !== id);
+      render();
+    };
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const title = document.getElementById('title').value.trim();
+      const category = document.getElementById('category').value.trim();
+      const image = document.getElementById('image').value.trim();
+      const isAvailable = document.getElementById('isAvailable').checked;
+
+      if (!title || !category || !image) {
+        errorBox.classList.remove('hidden');
+        return;
+      }
+
+      errorBox.classList.add('hidden');
+      const newId = games.length ? Math.max(...games.map(g => g.id)) + 1 : 1;
+      games.push({ id: newId, title, category, image, isAvailable });
+      form.reset();
+      document.getElementById('isAvailable').checked = true;
+      render();
+    });
+
+    searchInput.addEventListener('input', render);
+    render();
+  </script>
+</body>
+</html>
