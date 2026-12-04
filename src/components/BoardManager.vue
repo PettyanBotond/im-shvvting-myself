@@ -27,7 +27,6 @@ import { deleteGames, getGames, postGames } from '../Board';
                 await deleteGames(this.newGames.id);
                 await this.loadGames();
             },
-            
         },
         mounted() {
             this.loadGames();
