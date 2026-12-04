@@ -1,4 +1,6 @@
 <script setup>
+import { deleteGames, postGames, getGames } from '../Board';
+
 
 </script>
 <script>
@@ -52,7 +54,7 @@
                     <td>{{ game.category }}</td>
                     <td>.<img :src="game.image" :alt="game.name"></td>
                     <td>{{ game.isAvailable }}</td>
-                    <td><button>Delete</button></td>
+                    <td><button @click="deleteGames">Delete</button></td>
                 </tr>
             </tbody>
         </thead>
