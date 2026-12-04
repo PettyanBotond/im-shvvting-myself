@@ -19,11 +19,12 @@
                 this.games = await getGames();
             },
             async postGame() {
-                this.games = await postGames();
+                this.games = await postGames(this.newGame);
             },
             async deleteGame() {
                 this.games = await deleteGames();
             },
+            
         },
         mounted() {
             this.loadGames();
@@ -38,7 +39,7 @@
     <table>
         <thead>
             <tr>
-                <th>Id</th>
+                <th>ID</th>
                 <th>Title</th>
                 <th>Category</th>
                 <th>Image</th>
@@ -51,11 +52,12 @@
                     <td>{{ game.category }}</td>
                     <td>.<img :src="game.image" :alt="game.name"></td>
                     <td>{{ game.isAvailable }}</td>
+                    <td><button>Delete</button></td>
                 </tr>
             </tbody>
         </thead>
     </table>
-    <form>
+    <form v-on:submit.prevent="createGames()">
         <label for="title"></label>
         <input v-model="this.newGames.title" type="" name="title">
         
@@ -67,5 +69,7 @@
         
         <label for="isAvailable"></label>
         <input v-model="this.newGames.isAvailable" type="" name="isAvailable">
+        
+        <button type="submit">Submit</button>
     </form>
 </template>

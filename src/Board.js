@@ -20,3 +20,5 @@ async function deleteGames(id) {
     });
     return response.json();
 }
+
+export { getGames, postGames, deleteGames }
